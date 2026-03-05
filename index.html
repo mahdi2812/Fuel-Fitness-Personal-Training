@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fuel Fitness | Personal Training – Phoenix, AZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --orange: #FF5C00;
+    --orange-light: #FF7A2B;
+    --white: #FAFAFA;
+    --gray: #1a1a1a;
+    --muted: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,92,0,0.15);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .logo span { color: var(--orange); }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--orange-light); color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,92,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { max-width: 560px; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.3);
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #aaa;
+    margin-bottom: 40px;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--orange); transform: translateY(-2px); }
+
+  /* hero stats */
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    opacity: 0;
+    animation: fadeUp 0.6s 1s forwards;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* hero visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0;
+    animation: fadeIn 0.8s 0.6s forwards;
+  }
+  .hero-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,92,0,0.2);
+    border-radius: 16px;
+    padding: 40px 32px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    border-radius: 16px 16px 0 0;
+  }
+  .coach-avatar {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--orange), #ff8c42);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: white;
+  }
+  .hero-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+  .hero-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+  .availability {
+    display: flex; flex-direction: column; gap: 10px; text-align: left;
+  }
+  .slot {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+  .slot-time { color: #ccc; }
+  .slot-badge {
+    background: rgba(255,92,0,0.15);
+    color: var(--orange);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .slot-badge.full { background: rgba(255,255,255,0.05); color: var(--muted); }
+
+  /* SERVICES */
+  .section { padding: 100px 40px; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .section-sub { color: #888; max-width: 480px; line-height: 1.7; margin-bottom: 60px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: rgba(255,92,0,0.4); transform: translateY(-4px); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,92,0,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  .service-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .service-card p { font-size: 0.88rem; color: #888; line-height: 1.6; margin-bottom: 20px; }
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+  .service-price span { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+  /* BOOKING */
+  .booking-section {
+    background: var(--gray);
+    border-top: 1px solid rgba(255,92,0,0.1);
+    border-bottom: 1px solid rgba(255,92,0,0.1);
+  }
+  .booking-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .booking-info h2 { margin-bottom: 16px; }
+  .booking-info p { color: #888; line-height: 1.7; margin-bottom: 32px; }
+  .perks { display: flex; flex-direction: column; gap: 14px; }
+  .perk { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: #ccc; }
+  .perk-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+
+  .booking-form {
+    background: rgba(10,10,10,0.6);
+    border: 1px solid rgba(255,92,0,0.2);
+    border-radius: 16px;
+    padding: 40px 36px;
+  }
+  .booking-form h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+  .booking-form .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: #aaa; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--orange); }
+  .form-group select option { background: #1a1a1a; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 12px; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .testimonial {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .stars { color: var(--orange); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial p { font-size: 0.9rem; color: #aaa; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 38px; height: 38px;
+    background: rgba(255,92,0,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; color: var(--orange);
+  }
+  .reviewer-name { font-size: 0.88rem; font-weight: 600; }
+  .reviewer-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 40px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  footer .logo { font-size: 1.3rem; }
+  footer p { font-size: 0.82rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+
+  /* SUCCESS MESSAGE */
+  .success-msg {
+    display: none;
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.3);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    color: var(--orange);
+    font-weight: 500;
+    margin-top: 16px;
+    font-size: 0.9rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 60px; }
+    .hero-visual { display: none; }
+    .section { padding: 70px 20px; }
+    .booking-inner { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FUEL<span>.</span>FITNESS</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#booking">Book</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#booking" class="nav-cta">Book a Session</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">📍 Phoenix, AZ</div>
+    <h1>TRAIN HARD.<br/><span>LIVE</span><br/>STRONGER.</h1>
+    <p>Personal training tailored to your goals. Whether you're starting out or pushing your limits, Fanny builds a plan that works for your body, your schedule, and your life.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book a Free Consult</a>
+      <a href="#services" class="btn-secondary">View Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Personalized</div>
+      </div>
+      <div>
+        <div class="stat-num">PHX</div>
+        <div class="stat-label">Based Locally</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="coach-avatar">F</div>
+      <h3>Fanny</h3>
+      <p>Personal Trainer · Phoenix, AZ</p>
+      <div class="availability">
+        <div class="slot">
+          <span class="slot-time">Mon · 7:00 AM</span>
+          <span class="slot-badge">Available</span>
+        </div>
+        <div class="slot">
+          <span class="slot-time">Wed · 6:00 AM</span>
+          <span class="slot-badge">Available</span>
+        </div>
+        <div class="slot">
+          <span class="slot-time">Fri · 8:00 AM</span>
+          <span class="slot-badge full">Booked</span>
+        </div>
+        <div class="slot">
+          <span class="slot-time">Sat · 9:00 AM</span>
+          <span class="slot-badge">Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="max-width:1100px;margin:0 auto;">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title">PROGRAMS<br/>BUILT FOR YOU</h2>
+  <p class="section-sub">No cookie-cutter routines. Every program is designed around your goals, fitness level, and lifestyle.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏋️</div>
+      <h3>1-on-1 Personal Training</h3>
+      <p>Private sessions fully focused on you. Form, progression, and accountability — every rep counts.</p>
+      <div class="service-price">$80 <span>/ session</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>Transformation Program</h3>
+      <p>12-week structured program with nutrition guidance and weekly check-ins to keep you on track.</p>
+      <div class="service-price">$299 <span>/ month</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Free Consultation</h3>
+      <p>Not sure where to start? Book a free 30-minute call to discuss your goals and find the right fit.</p>
+      <div class="service-price">FREE <span>/ 30 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-info">
+      <div class="section-label">Ready to Start?</div>
+      <h2 class="section-title">BOOK YOUR<br/>SESSION</h2>
+      <p>Pick a time that works for you and I'll confirm within a few hours. No back-and-forth, no hassle.</p>
+      <div class="perks">
+        <div class="perk"><div class="perk-dot"></div>Instant confirmation email sent to you</div>
+        <div class="perk"><div class="perk-dot"></div>Reminder 24 hours before your session</div>
+        <div class="perk"><div class="perk-dot"></div>Easy rescheduling if something comes up</div>
+        <div class="perk"><div class="perk-dot"></div>First consult is always free</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>Request a Session</h3>
+      <p class="sub">Fill out the form and Fanny will confirm your slot.</p>
+      <div class="form-group">
+        <label>FULL NAME</label>
+        <input type="text" placeholder="Your name"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>EMAIL</label>
+          <input type="email" placeholder="you@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>PHONE</label>
+          <input type="tel" placeholder="+1 (555) 000-0000"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>SERVICE</label>
+        <select>
+          <option>Free Consultation (30 min)</option>
+          <option>1-on-1 Personal Training</option>
+          <option>Transformation Program</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>PREFERRED DATE</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>PREFERRED TIME</label>
+          <select>
+            <option>6:00 AM</option>
+            <option>7:00 AM</option>
+            <option>8:00 AM</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>12:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">Request Booking →</button>
+      <p class="form-note">You'll receive a confirmation within a few hours.</p>
+      <div class="success-msg" id="successMsg">✅ Request sent! Fanny will confirm your session shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews" style="max-width:1100px;margin:0 auto;">
+  <div class="section-label">Client Reviews</div>
+  <h2 class="section-title">REAL RESULTS,<br/>REAL PEOPLE</h2>
+  <p class="section-sub">Don't take our word for it — here's what clients say about training with Fanny.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Fanny completely transformed my approach to fitness. I've lost 20 lbs and feel stronger than ever. Best investment I've made in myself."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JM</div>
+        <div>
+          <div class="reviewer-name">Jessica M.</div>
+          <div class="reviewer-sub">Phoenix, AZ</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"I was nervous to start but Fanny made everything feel manageable. She pushes you just the right amount. Highly recommend for beginners."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">TR</div>
+        <div>
+          <div class="reviewer-name">Tom R.</div>
+          <div class="reviewer-sub">Scottsdale, AZ</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Professional, knowledgeable, and genuinely invested in your progress. My strength has gone through the roof in 3 months."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AL</div>
+        <div>
+          <div class="reviewer-name">Amanda L.</div>
+          <div class="reviewer-sub">Tempe, AZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">FUEL<span>.</span>FITNESS</div>
+  <p>© 2025 Fuel Fitness Personal Training · Phoenix, AZ</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#booking">Book Now</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Request Sent ✓';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1000);
+  }
+
+  // Smooth scroll for older browsers
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
